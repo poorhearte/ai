@@ -14,4 +14,56 @@
     "_comment": "default — 기본 (매번 묻기)"
 
   }
+   "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "async": true,
+            "command": "$f=\"$env:WINDIR\\Media\\notify.wav\"; if(Test-Path $f){(New-Object Media.SoundPlayer $f).PlaySync()}else{[console]::beep(800,300)}"
+          },
+          {
+            "type": "command",
+            "shell": "powershell",
+            "async": true,
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\family\\.claude\\flash-vscode.ps1\""
+          },
+          {
+            "type": "command",
+            "shell": "powershell",
+            "async": true,
+            "command": "Add-Content -Path \"$env:USERPROFILE\\.claude\\hook-log.txt\" -Value \"$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') STOP\""
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "async": true,
+            "command": "$f=\"$env:WINDIR\\Media\\notify.wav\"; if(Test-Path $f){(New-Object Media.SoundPlayer $f).PlaySync()}else{[console]::beep(800,300)}"
+          },
+          {
+            "type": "command",
+            "shell": "powershell",
+            "async": true,
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\family\\.claude\\flash-vscode.ps1\""
+          },
+          {
+            "type": "command",
+            "shell": "powershell",
+            "async": true,
+            "command": "Add-Content -Path \"$env:USERPROFILE\\.claude\\hook-log.txt\" -Value \"$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') NOTIFICATION\""
+          }
+        ]
+      }
+    ]
+  }
+
+  
 }
