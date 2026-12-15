@@ -88,28 +88,31 @@ document.onkeypress = getKey;
 				<span class="today">[##_count_today_##]</span> /
 				<span class="total">[##_count_total_##]</span>
 			</div>
-
-			<div id="member-links" class="widget search text-center" style="display:none;"> <!-- 글쓰기 관리 -->
-				<a href="https://www.tistory.com/authentication/login?redirectUrl=https%3A%2F%2Fsymn.tistory.com%2F%3FrestoreScroll%3D0&isPopup=true"  style="color:#e9ecef;">로그인</a>
-				<a href="https://symn.tistory.com/manage/entry/post"  style="color:#e9ecef;">글쓰기</a>
-				<a href="https://symn.tistory.com/manage"  style="color:#e9ecef;">관리</a>
-			</div>
-			<script>
-				if (window.T?.config?.IS_LOGIN === true) {
-					document.getElementById('member-links').style.removeProperty('display');
-				}
-			</script>
 			</s_sidebar_element>
 
 			<s_sidebar_element> <!-- Search -->
+			<div id="login_display" class="widget search text-center" style="display:none;" >
+				<a href="https://www.tistory.com/authentication/login?redirectUrl=https%3A%2F%2Fsymn.tistory.com%2F%3FrestoreScroll%3D0&isPopup=true">로그인</a>
+			</div>
+			<div id="manage_display" class="widget search text-center" style="display:none;" >
+				<!--<ul>-->
+				<a href="https://symn.tistory.com/manage/entry/post">글쓰기</a>
+				<a href="https://symn.tistory.com/manage">관리</a>
+				<!--<a href="https://symn.tistory.com/manage"  style="color:#e9ecef;">관리</a>-->
+				<!--</ul>-->
+			</div>
+			<script>
+				if (window.T?.config?.IS_LOGIN === true) 
+					document.getElementById('manage_display').style.removeProperty('display');
+				else 
+					document.getElementById('login_display').style.removeProperty('display');
+			</script>
 			<div class="widget search text-center">
 				<s_search>
 					<label for="[##_search_name_##]" class="screen_out">블로그 내 검색</label>
 					<input id="[##_search_name_##]" class="search" placeholder="press enter to search…" type="text" name="[##_search_name_##]" value="[##_search_text_##]" onkeypress="if (event.keyCode == 13) { [##_search_onclick_submit_##] }" />
 				</s_search>
 			</div>
-
-
 			</s_sidebar_element>
 
 		</s_sidebar>
